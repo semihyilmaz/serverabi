@@ -64,11 +64,17 @@ curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/ins
 
 Betik, işlemcinize uygun paneli indirir, `SHA256SUMS` ile doğrular, `/usr/local/bin/serverabi` olarak kurar ve `serverabi install` komutunu çalıştırır. Kurulum birkaç dakika sürer ve sonunda panel adresini, kullanıcı adını ve ilk şifreyi gösterir.
 
-Kurulum seçeneklerini betiğe şöyle verebilirsiniz:
+Kurulum ekranı varsayılan olarak İngilizcedir. Türkçe için `--lang tr` ekleyin:
+
+```sh
+curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --lang tr
+```
+
+Diğer kurulum seçeneklerini de aynı şekilde verebilirsiniz:
 
 ```sh
 # Önce ne yapılacağını görmek için (sunucuda hiçbir şey değişmez)
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --dry-run
+curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --dry-run --lang tr
 
 # Farklı panel portu ve Let's Encrypt e-postası ile
 curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --port 2443 --email siz@ornek.com
@@ -152,7 +158,7 @@ Her sürümde şunlar yayınlanır:
 ## Komut satırı
 
 ```
-serverabi install [--port 2442] [--email adres] [--yes] [--dry-run]
+serverabi install [--port 2442] [--email adres] [--yes] [--dry-run] [--lang tr]
 serverabi inventory [--json]     Sunucuda neyin kurulu olduğunu gösterir
 serverabi update [--check]       Yeni sürümü indirir, doğrular ve kurar
 serverabi uninstall [--purge]    Paneli kaldırır
@@ -194,7 +200,7 @@ curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/ins
 curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --dry-run
 ```
 
-The installer verifies the download against `SHA256SUMS`. On a server that already runs nginx or MySQL, nothing is reinstalled or overwritten: the panel adds its own nginx include directory and its own `serverabi_admin` MySQL account, and sites created outside the panel are shown read-only.
+Installer messages are in English by default (`--lang tr` for Turkish). The installer verifies the download against `SHA256SUMS`. On a server that already runs nginx or MySQL, nothing is reinstalled or overwritten: the panel adds its own nginx include directory and its own `serverabi_admin` MySQL account, and sites created outside the panel are shown read-only.
 
 **First login:** open `https://<server-ip>:2442` and sign in as `admin` with the password printed at the end of the install. Change it under Settings.
 
