@@ -39,6 +39,7 @@ Panel iki parçadan oluşur: yetkisiz kullanıcıyla çalışan web arayüzü ve
 | **E-posta** | Postfix ve Dovecot ile e-posta hesapları, Roundcube webmail |
 | **FTP** | Pure-FTPd ile FTP hesapları |
 | **Dosyalar** | Küçük dosya yöneticisi |
+| **Site sahibi girişi** | İsteğe bağlı: site sahibi alan adıyla panele girer, yalnızca kendi sitesini (subdomainler, dosyalar, veritabanları, e-posta, FTP) yönetir; servisleri ve sunucu ayarlarını göremez |
 | **Yedekleme** | Site başına dosya ve veritabanı yedeği; yerel `/backups` klasörüne veya S3 uyumlu depolamaya, zamanlanmış ve saklama sayılı |
 | **Zamanlanmış görevler** | Cron ifadesi veya hazır seçeneklerle görevler, son çalışma durumu |
 | **Panel adresi** | Panele alan adı verip Let's Encrypt sertifikası alma, otomatik yenileme |
@@ -111,6 +112,8 @@ ServerAbi zaten çalışan servisleri bozmamak için tasarlandı:
 ## İlk giriş
 
 Tarayıcıda `https://<sunucu-ip>:2442` adresini açın ve kurulumun sonunda verilen `admin` kullanıcı adı ve şifreyle giriş yapın. Panel başlangıçta kendinden imzalı sertifika kullanır, bu yüzden tarayıcı bir uyarı gösterir. İlk girişten sonra şifrenizi **Ayarlar** bölümünden değiştirin.
+
+Bir siteye "Site sahibi panele girebilsin" seçeneğini açtıysanız, site sahibi aynı adresten kullanıcı adı olarak alan adını (örnek: `alanadi.com`) ve verdiğiniz şifreyi yazarak girer. Veritabanı ve veritabanı kullanıcısı adları sitenin sistem kullanıcısıyla başlar (örnek: `alanadicom_blog`).
 
 ## Lisans
 
@@ -207,7 +210,7 @@ ServerAbi, Global Bulut Yazılım Teknolojileri Ltd. tarafından geliştirilir.
 
 ServerAbi is a simple, fast and secure single-user control panel for Rocky Linux 9 and 10, in the spirit of cPanel and DirectAdmin but much simpler. This repository holds the **official releases**: binaries, signed update manifests and the installer. Every installed panel checks this repository for updates.
 
-**Features:** domains and subdomains with per-site PHP version and Let's Encrypt SSL, nginx config editor with `nginx -t` and rollback, multiple PHP-FPM versions and extensions, MySQL/MariaDB databases and users with remote access and phpMyAdmin, PowerDNS, Postfix and Dovecot mail with Roundcube, Pure-FTPd, file manager, per-site backups to local disk or S3, scheduled tasks, service control and resource usage, web terminal, light and dark themes, Turkish and English UI. SELinux and firewalld stay enabled.
+**Features:** domains and subdomains with per-site PHP version and Let's Encrypt SSL, nginx config editor with `nginx -t` and rollback, multiple PHP-FPM versions and extensions, MySQL/MariaDB databases and users with remote access and phpMyAdmin, PowerDNS, Postfix and Dovecot mail with Roundcube, Pure-FTPd, file manager, optional site-owner login (the owner signs in with the domain and manages only that site), per-site backups to local disk or S3, scheduled tasks, service control and resource usage, web terminal, light and dark themes, Turkish and English UI. SELinux and firewalld stay enabled.
 
 **Requirements:** Rocky Linux 9 or 10 (x86_64 or aarch64), root, at least 1 GB RAM (2 GB recommended with mail and MySQL).
 
