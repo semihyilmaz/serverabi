@@ -41,6 +41,7 @@ Panel iki parçadan oluşur: yetkisiz kullanıcıyla çalışan web arayüzü ve
 | **Dosyalar** | Küçük dosya yöneticisi |
 | **Yedekleme** | Site başına dosya ve veritabanı yedeği; yerel `/backups` klasörüne veya S3 uyumlu depolamaya, zamanlanmış ve saklama sayılı |
 | **Zamanlanmış görevler** | Cron ifadesi veya hazır seçeneklerle görevler, son çalışma durumu |
+| **Panel adresi** | Panele alan adı verip Let's Encrypt sertifikası alma, otomatik yenileme |
 | **Sistem** | CPU, RAM ve disk kullanımı, servis başlat/durdur/yeniden başlat, sürümler, sunucuyu yeniden başlatma, saat dilimi, NTP ve dil ayarları |
 | **Terminal** | Tarayıcıdan web terminali (açmadan önce şifre tekrar sorulur) |
 | **Arayüz** | Mobil uyumlu, açık/koyu/otomatik tema, Türkçe ve İngilizce (dil dosyası ekleyerek yeni dil eklenebilir) |
@@ -159,7 +160,7 @@ claude mcp add --transport http serverabi https://panel.example.com:2442/mcp --h
 
 Silme işlemleri, anahtara ayrıca izin verilmedikçe yapılamaz. Agent'ın yaptığı her değişiklik işlem kayıtlarına "AI: anahtar adı" olarak düşer. Anahtarı sildiğiniz anda erişim kapanır.
 
-Agent'ların çoğu kendinden imzalı sertifikaya güvenmez. Panele IP adresiyle bağlanıyorsanız, panel için geçerli sertifikası olan bir alan adı kullanın.
+Agent'ların çoğu kendinden imzalı sertifikaya güvenmez. Bu yüzden önce **Ayarlar > Panel adresi** bölümünden panele bir alan adı verin (ör. `panel.example.com`; DNS'te bu sunucuyu gösteren bir A kaydı olmalı). Panel Let's Encrypt sertifikasını kendisi alır ve süresi dolmadan yeniler.
 
 ## Portlar
 
@@ -226,7 +227,7 @@ Installer messages are in English by default (`--lang tr` for Turkish). The inst
 
 **Updates:** Settings > Version and updates, or `sudo serverabi update`. Each update is checked against its sha256 hash and an ed25519 signature before it is installed. The previous binary is kept as `/usr/local/bin/serverabi.prev`.
 
-**AI agents (MCP):** the panel serves an MCP endpoint at `https://<panel>:2442/mcp`. Create an API key under AI (MCP), choose what it may do (sites and files, databases, DNS, mail; optional read-only, delete permission and IP allow list), then add it to Claude Code, Claude Desktop, Cursor or any MCP client. The agent can create sites, upload files or a zip, set the PHP version, issue SSL, and create databases, DNS records and mailboxes. Every change is logged as "AI: <key name>". Most agents need a panel domain with a valid certificate rather than the self-signed one.
+**AI agents (MCP):** the panel serves an MCP endpoint at `https://<panel>:2442/mcp`. Create an API key under AI (MCP), choose what it may do (sites and files, databases, DNS, mail; optional read-only, delete permission and IP allow list), then add it to Claude Code, Claude Desktop, Cursor or any MCP client. The agent can create sites, upload files or a zip, set the PHP version, issue SSL, and create databases, DNS records and mailboxes. Every change is logged as "AI: <key name>". Most agents reject the self-signed certificate, so first set a panel domain under Settings > Panel address (e.g. `panel.example.com` with an A record pointing to the server): the panel gets a Let's Encrypt certificate and renews it automatically.
 
 **Ports:** 80/443 (sites), 2442 (panel), 2096 (Roundcube), 2097 (phpMyAdmin).
 
