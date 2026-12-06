@@ -63,7 +63,7 @@ Eksik servisler (MySQL, DNS, e-posta, FTP, phpMyAdmin, Roundcube) panelden tek t
 Sunucuda root olarak şunu çalıştırın:
 
 ```sh
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh
+curl -fsSL https://serverabi.com/install.sh | sudo sh
 ```
 
 Betik, işlemcinize uygun paneli indirir, `SHA256SUMS` ile doğrular, `/usr/local/bin/serverabi` olarak kurar ve `serverabi install` komutunu çalıştırır. Kurulum birkaç dakika sürer ve sonunda panel adresini, kullanıcı adını ve ilk şifreyi gösterir.
@@ -71,17 +71,17 @@ Betik, işlemcinize uygun paneli indirir, `SHA256SUMS` ile doğrular, `/usr/loca
 Kurulum ekranı varsayılan olarak İngilizcedir. Türkçe için `--lang tr` ekleyin:
 
 ```sh
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --lang tr
+curl -fsSL https://serverabi.com/install.sh | sudo sh -s -- --lang tr
 ```
 
 Diğer kurulum seçeneklerini de aynı şekilde verebilirsiniz:
 
 ```sh
 # Önce ne yapılacağını görmek için (sunucuda hiçbir şey değişmez)
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --dry-run --lang tr
+curl -fsSL https://serverabi.com/install.sh | sudo sh -s -- --dry-run --lang tr
 
 # Farklı panel portu ve Let's Encrypt e-postası ile
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --port 2443 --email siz@ornek.com
+curl -fsSL https://serverabi.com/install.sh | sudo sh -s -- --port 2443 --email siz@ornek.com
 ```
 
 <details>
@@ -217,9 +217,9 @@ ServerAbi is a simple, fast and secure single-user control panel for Rocky Linux
 **Install:**
 
 ```sh
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh
+curl -fsSL https://serverabi.com/install.sh | sudo sh
 # preview only, nothing is changed:
-curl -fsSL https://github.com/semihyilmaz/serverabi/releases/latest/download/install.sh | sudo sh -s -- --dry-run
+curl -fsSL https://serverabi.com/install.sh | sudo sh -s -- --dry-run
 ```
 
 Installer messages are in English by default (`--lang tr` for Turkish). The installer verifies the download against `SHA256SUMS`. On a server that already runs nginx or MySQL, nothing is reinstalled or overwritten: the panel adds its own nginx include directory and its own `serverabi_admin` MySQL account, and sites created outside the panel are shown read-only.
