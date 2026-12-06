@@ -16,6 +16,7 @@ Bu depo ServerAbi'nin **resmi sürüm deposudur**. Derlenmiş paneller, imzalı 
 - [İlk giriş](#ilk-giriş)
 - [Lisans](#lisans)
 - [Güncellemeler](#güncellemeler)
+- [Yapay zekâ agent'ları (MCP)](#yapay-zekâ-agentları-mcp)
 - [Portlar](#portlar)
 - [Komut satırı](#komut-satırı)
 - [Kaldırma](#kaldırma)
@@ -44,6 +45,7 @@ Panel iki parçadan oluşur: yetkisiz kullanıcıyla çalışan web arayüzü ve
 | **Terminal** | Tarayıcıdan web terminali (açmadan önce şifre tekrar sorulur) |
 | **Arayüz** | Mobil uyumlu, açık/koyu/otomatik tema, Türkçe ve İngilizce (dil dosyası ekleyerek yeni dil eklenebilir) |
 | **Kayıtlar** | İşlem ve giriş kayıtları |
+| **Yapay zekâ (MCP)** | Claude, Cursor gibi agent'lar API anahtarıyla site açıp dosya yükleyebilir; izinler anahtar başına seçilir |
 
 Eksik servisler (MySQL, DNS, e-posta, FTP, phpMyAdmin, Roundcube) panelden tek tıkla, ihtiyaç duyulduğunda kurulur.
 
@@ -143,6 +145,22 @@ Her sürümde şunlar yayınlanır:
 | `latest.json` | Güncelleyicinin okuduğu imzalı sürüm bildirimi |
 | `install.sh` | Tek satırlık kurulum betiği |
 
+## Yapay zekâ agent'ları (MCP)
+
+Panel, `https://<panel-adresi>:2442/mcp` adresinde bir [MCP](https://modelcontextprotocol.io) sunucusu çalıştırır. Claude Code, Claude Desktop, Cursor gibi agent'lar buraya bağlanıp "bu klasörü example.com'a yayınla" gibi işleri sizin yerinize yapabilir: site açma, dosya yazma veya zip yükleme, PHP sürümü seçme, SSL alma, veritabanı, DNS kaydı ve e-posta hesabı oluşturma.
+
+1. Panelde **Yapay zekâ (MCP)** sayfasından yeni bir anahtar oluşturun.
+2. Anahtarın neleri yapabileceğini seçin: siteler ve dosyalar, veritabanları, DNS, e-posta. İsterseniz sadece okuma yetkisi verin, silmeye izin verin veya kullanılabileceği IP adreslerini sınırlayın.
+3. Anahtar yalnızca bir kez gösterilir. Verilen komutla agent'ınıza ekleyin, örneğin Claude Code için:
+
+```sh
+claude mcp add --transport http serverabi https://panel.example.com:2442/mcp --header "Authorization: Bearer sa_..."
+```
+
+Silme işlemleri, anahtara ayrıca izin verilmedikçe yapılamaz. Agent'ın yaptığı her değişiklik işlem kayıtlarına "AI: anahtar adı" olarak düşer. Anahtarı sildiğiniz anda erişim kapanır.
+
+Agent'ların çoğu kendinden imzalı sertifikaya güvenmez. Panele IP adresiyle bağlanıyorsanız, panel için geçerli sertifikası olan bir alan adı kullanın.
+
 ## Portlar
 
 | Port | Ne için |
@@ -207,6 +225,8 @@ Installer messages are in English by default (`--lang tr` for Turkish). The inst
 **License:** per server (IP address), $2 per year, everything unlimited. Buy or renew at [serverabi.com](https://serverabi.com) and enter the key under Settings > License.
 
 **Updates:** Settings > Version and updates, or `sudo serverabi update`. Each update is checked against its sha256 hash and an ed25519 signature before it is installed. The previous binary is kept as `/usr/local/bin/serverabi.prev`.
+
+**AI agents (MCP):** the panel serves an MCP endpoint at `https://<panel>:2442/mcp`. Create an API key under AI (MCP), choose what it may do (sites and files, databases, DNS, mail; optional read-only, delete permission and IP allow list), then add it to Claude Code, Claude Desktop, Cursor or any MCP client. The agent can create sites, upload files or a zip, set the PHP version, issue SSL, and create databases, DNS records and mailboxes. Every change is logged as "AI: <key name>". Most agents need a panel domain with a valid certificate rather than the self-signed one.
 
 **Ports:** 80/443 (sites), 2442 (panel), 2096 (Roundcube), 2097 (phpMyAdmin).
 
